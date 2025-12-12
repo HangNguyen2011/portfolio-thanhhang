@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Nguyễn Thị Thanh Hằng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c1810;
+            background: linear-gradient(135deg, #fff5eb 0%, #ffe8d6 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #d2691e 0%, #8b4513 100%);
+            color: white;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #ffe8d6;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 50px 40px;
+            background: linear-gradient(to right, #fff5eb, white);
+        }
+
+        .profile-section h2 {
+            color: #d2691e;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-left: 5px solid #d2691e;
+            padding-left: 15px;
+        }
+
+        .profile-content {
+            font-size: 1.1em;
+            color: #4a4a4a;
+            line-height: 1.8;
+        }
+
+        /* Awards Section */
+        .awards-section {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .award-card {
+            background: linear-gradient(135deg, #ff8c42 0%, #d2691e 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .award-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .award-title {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        /* Strengths Section */
+        .strengths-section {
+            padding: 50px 40px;
+            background: linear-gradient(to left, #fff5eb, white);
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .strength-item {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #d2691e;
+            box-shadow: 0 3px 10px rgba(210,105,30,0.1);
+            transition: all 0.3s;
+        }
+
+        .strength-item:hover {
+            box-shadow: 0 5px 20px rgba(210,105,30,0.2);
+            transform: translateX(5px);
+        }
+
+        .strength-item h3 {
+            color: #d2691e;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 50px 40px;
+            background: white;
+        }
+
+        .experience-item {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #fff5eb;
+            border-radius: 10px;
+            border-top: 3px solid #d2691e;
+        }
+
+        .experience-header {
+            margin-bottom: 20px;
+        }
+
+        .job-title {
+            color: #8b4513;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .company-name {
+            color: #d2691e;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .job-period {
+            color: #666;
+            font-style: italic;
+        }
+
+        .responsibilities {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .responsibilities li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .responsibilities li::before {
+            content: '▸';
+            color: #d2691e;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 50px 40px;
+            background: linear-gradient(to right, #fff5eb, white);
+        }
+
+        .skills-category {
+            margin-bottom: 30px;
+        }
+
+        .skills-category h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #ff8c42, #d2691e);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(210,105,30,0.3);
+        }
+
+        /* Goals Section */
+        .goals-section {
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #8b4513 0%, #d2691e 100%);
+            color: white;
+        }
+
+        .goals-section h2 {
+            color: white;
+            border-left-color: white;
+        }
+
+        .goals-content {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c1810;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #d2691e;
+            font-size: 2em;
+            margin-bottom: 30px;
+            border-left: 5px solid #d2691e;
+            padding-left: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .profile-section, .awards-section, .strengths-section,
+            .experience-section, .skills-section, .goals-section {
+                padding: 30px 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>NGUYỄN THỊ THANH HẰNG</h1>
+                <div class="subtitle">Telemarketing Team Manager | Customer Service Specialist</div>
+                <div class="contact-info">
+                    <div class="contact-item">📞 0934 142 525</div>
+                    <div class="contact-item">✉️ thanhhang.ntt2011@gmail.com</div>
+                    <div class="contact-item">📍 Tp. Thủ Đức, TP.HCM</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <h2 class="section-title">TỔNG QUAN</h2>
+            <div class="profile-content">
+                <p>Chuyên gia Telemarketing & Quản lý đội nhóm với <strong>hơn 9 năm kinh nghiệm</strong> trong lĩnh vực Du lịch - Sự kiện và Mỹ phẩm. Có năng lực xuất sắc trong việc xây dựng đội ngũ, coaching nhân sự, và đạt KPI vượt mức nhiều tháng liên tiếp.</p>
+                <p style="margin-top: 15px;">Điểm mạnh cốt lõi: Kỹ năng giao tiếp xuất sắc, nắm bắt tâm lý khách hàng, xử lý tình huống linh hoạt và xây dựng đội ngũ ổn định, gắn kết.</p>
+            </div>
+        </div>
+
+        <!-- Awards Section -->
+        <div class="awards-section">
+            <h2 class="section-title">THÀNH TÍCH NỔI BẬT</h2>
+            <div class="awards-grid">
+                <div class="award-card">
+                    <div class="award-icon">🏆</div>
+                    <div class="award-title">Best Telemarketing</div>
+                    <div>Nhiều tháng liên tiếp</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">👑</div>
+                    <div class="award-title">Best Manager</div>
+                    <div>Nhiều tháng liên tiếp</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">⭐</div>
+                    <div class="award-title">Nhân viên xuất sắc</div>
+                    <div>2017 - 2019</div>
+                </div>
+                <div class="award-card">
+                    <div class="award-icon">🎖️</div>
+                    <div class="award-title">Quản lý xuất sắc</div>
+                    <div>2021 - 2024</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strengths Section -->
+        <div class="strengths-section">
+            <h2 class="section-title">ĐIỂM MẠNH CỐT LÕI</h2>
+            <div class="strengths-grid">
+                <div class="strength-item">
+                    <h3>📈 Tỷ Lệ Chuyển Đổi Cao</h3>
+                    <p>Đạt tỷ lệ chuyển đổi vượt trội trong các chiến dịch mời khách tham gia sự kiện du lịch</p>
+                </div>
+                <div class="strength-item">
+                    <h3>👥 Xây Dựng Đội Ngũ</h3>
+                    <p>Xây dựng và duy trì đội ngũ ổn định, gắn kết, vượt KPI nhiều tháng liên tiếp</p>
+                </div>
+                <div class="strength-item">
+                    <h3>💬 Giao Tiếp Xuất Sắc</h3>
+                    <p>Kỹ năng giao tiếp và nắm bắt tâm lý khách hàng qua điện thoại và trực tiếp</p>
+                </div>
+                <div class="strength-item">
+                    <h3>⚡ Xử Lý Tình Huống</h3>
+                    <p>Xử lý linh hoạt các tình huống phát sinh, chịu áp lực công việc cao</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <div class="experience-section">
+            <h2 class="section-title">KINH NGHIỆM LÀM VIỆC</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="job-title">Trưởng Nhóm Bộ Phận Mời Khách - Mảng Du Lịch</div>
+                    <div class="company-name">Công ty TNHH Ohvacation</div>
+                    <div class="job-period">09/2016 - 09/2025</div>
+                </div>
+                <ul class="responsibilities">
+                    <li><strong>Quản lý đội nhóm:</strong> Quản lý, đào tạo và coaching nhân sự mới, xây dựng kịch bản gọi cho các chiến dịch</li>
+                    <li><strong>Vận hành chiến dịch:</strong> Tư vấn và thuyết phục khách hàng tham dự sự kiện du lịch, kiểm soát KPI và đảm bảo hoàn thành mục tiêu</li>
+                    <li><strong>Chăm sóc khách hàng:</strong> Hướng dẫn khách hàng check-in tại sự kiện, xử lý mọi tình huống phát sinh</li>
+                    <li><strong>Tuyển dụng:</strong> Hỗ trợ công tác tuyển dụng và đánh giá hiệu suất làm việc</li>
+                    <li><strong>Báo cáo:</strong> Lập báo cáo định kỳ và đề xuất cải tiến quy trình</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="job-title">Nhân Viên Tư Vấn Mỹ Phẩm</div>
+                    <div class="company-name">Công ty Beiersdorf Việt Nam (Nivea)</div>
+                    <div class="job-period">2013 - 2015</div>
+                </div>
+                <ul class="responsibilities">
+                    <li>Tư vấn và bán hàng trực tiếp sản phẩm mỹ phẩm Nivea tại siêu thị</li>
+                    <li>Theo dõi nhập hàng, triển khai chương trình khuyến mại</li>
+                    <li>Sắp xếp và trưng bày hàng hóa tại quầy theo chuẩn thương hiệu</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="skills-section">
+            <h2 class="section-title">KỸ NĂNG CHUYÊN MÔN</h2>
+            
+            <div class="skills-category">
+                <h3>Kỹ Năng Mềm</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Giao tiếp & Thuyết phục</span>
+                    <span class="skill-tag">Lãnh đạo đội nhóm</span>
+                    <span class="skill-tag">Xử lý tình huống</span>
+                    <span class="skill-tag">Làm việc dưới áp lực</span>
+                    <span class="skill-tag">Giải quyết vấn đề</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Kỹ Năng Nghiệp Vụ</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Telemarketing & Telesales</span>
+                    <span class="skill-tag">Xây dựng kịch bản gọi</span>
+                    <span class="skill-tag">Quản lý KPI</span>
+                    <span class="skill-tag">Đào tạo & Coaching</span>
+                    <span class="skill-tag">Chăm sóc khách hàng</span>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Kỹ Năng Khác</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Tin học văn phòng</span>
+                    <span class="skill-tag">Word, Excel, PowerPoint</span>
+                    <span class="skill-tag">Tổ chức sự kiện</span>
+                    <span class="skill-tag">Báo cáo & Phân tích</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Goals Section -->
+        <div class="goals-section">
+            <h2 class="section-title">MỤC TIÊU NGHỀ NGHIỆP</h2>
+            <div class="goals-content">
+                <p>🎯 Mong muốn phát triển sâu hơn trong lĩnh vực chăm sóc khách hàng và quản lý đội nhóm tại môi trường chuyên nghiệp như Tập đoàn Onegroup.</p>
+                <p style="margin-top: 15px;">🎯 Hướng đến vị trí <strong>Supervisor/Manager</strong>, nơi tôi có thể phát huy thế mạnh về training & coaching để xây dựng đội ngũ hiệu suất cao và đóng góp vào sự phát triển bền vững của doanh nghiệp.</p>
+                <p style="margin-top: 15px;">🎯 Với hơn 9 năm kinh nghiệm và những thành tích được ghi nhận, tôi tự tin mang đến giá trị thực sự cho vị trí tôi đảm nhận tại Onegroup.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>NGUYỄN THỊ THANH HẰNG</strong></p>
+            <p style="margin-top: 10px; opacity: 0.8;">"Cam kết mang đến hiệu quả vượt trội và xây dựng đội ngũ chuyên nghiệp"</p>
+        </div>
+    </div>
+</body>
+</html>
